@@ -11,10 +11,17 @@ Five classification algorithms are evaluated across both feature sets: logistic 
 
 ## Main finding
 
-
 ## Study design
+
+## Repository Layout
 
 ## Reproduce the pipeline
 
 ## Interpretation limits
+
+Subjects have different lengths of follow-up, so “latest” does not represent the same disease time for everyone.
+Subjects who remain in the study longer may differ from those who leave earlier.
+Later visits may make dementia easier to classify because impairment is more pronounced.
+It cannot support an early-detection claim.
+It discards the longitudinal information between visits.
 
