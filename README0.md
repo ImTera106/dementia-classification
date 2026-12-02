@@ -8,17 +8,13 @@ This project compared machine learning models utilizing only clinical informatio
 
 ## Results
 
-With synthetic data added to training, MRI features improved held-out balanced
-accuracy for three of the five algorithms. The decision tree had the highest
-balanced accuracy at 93.3% with clinical and MRI features, compared with 90.2%
-using clinical features alone. 
+Adding MRI helped some models and hurt others. Among the models trained with real and synthetic data, balanced accuracy rose for three of five algorithms and fell for two. With synthetic data added to training, MRI features improved held-out balanced accuracy for three of the five algorithms. The decision tree had the highestnbalanced accuracy at 93.3% with clinical and MRI features, compared with 90.2% using clinical features alone. Sensitivity was 93.8%. It correctly identified 15 of the 16 people with dementia and missed one. Specificity was 92.9%. It correctly classified 13 of the 14 people without dementia and incorrectly flagged one.
 
-![Held-out model comparison table](outputs/comparison_table.png)
+Clinical information alone supported dementia classification in this cohort, and adding MRI measurements did not consistently improve balanced accuracy. These findings motivate further study of whether models using clinical information alone could help flag people for further assessment when MRI access is limited.
 
-![Held-out balanced accuracy with 95% bootstrap intervals for the ten models trained with added synthetic data](outputs/figures/test_balanced_accuracy_intervals_real_plus_synthetic.png)
+![Held-out balanced accuracy with 95% bootstrap intervals](outputs/figures/test_balanced_accuracy_intervals.png)
 
-[Write a one-line caption explaining what the dots and intervals show.]
-
+The figure shows held-out balanced accuracy with 95% bootstrap confidence intervals for each model trained on real and synthetic data.
 
 ## Approach 
 
@@ -38,20 +34,8 @@ Use one comparison between matching models and explain what you saw.
 
 [Takeaway] How much confidence should a reader place in that result?
 
-## Results
-
-[![Change in held-out balanced accuracy after adding synthetic training data](public_results/ec26697ccaf9b788/outputs/figures/training_condition_balanced_accuracy_differences.png)](public_results/ec26697ccaf9b788/outputs/figures/training_condition_balanced_accuracy_differences.png)
-
 [Write a one-line caption explaining what the dots and intervals show.]
 
 ## Limitations
 
-- [What can you conclude from a small, previously inspected 30-person test set?]
-- [Why could flexible models overfit when trained on 120 people?]
-- [What does classifying dementia at the same visit tell you?]
-
-## Reproduce the project
-
-[Keep the existing run commands here or link to them.]
-
-[Full results and report](public_results/ec26697ccaf9b788/report/report.html)
+The study used 120 training participants and 30 held-out participants from a single cohort. The small training sample creates a risk of overfitting, particularly for more flexible models, so the results should be interpreted cautiously. The models classified dementia status using information from the same visit. Predicting who will develop dementia later would require a longitudinal study design. Future work should repeat the comparison in a larger, independent cohort to assess whether adding MRI measurements improves balanced accuracy.
