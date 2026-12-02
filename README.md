@@ -11,8 +11,8 @@ This project compared machine learning models utilizing only clinical informatio
 Adding MRI helped some models and hurt others. Among the models trained with real and synthetic data, balanced accuracy rose for three of five algorithms and fell for two. With synthetic data added to training, MRI features improved held-out balanced accuracy for three of the five algorithms. The decision tree had the highestnbalanced accuracy at 93.3% with clinical and MRI features, compared with 90.2% using clinical features alone. Sensitivity was 93.8%. It correctly identified 15 of the 16 people with dementia and missed one. Specificity was 92.9%. It correctly classified 13 of the 14 people without dementia and incorrectly flagged one.
 
 Clinical information alone supported dementia classification in this cohort, and adding MRI measurements did not consistently improve balanced accuracy. These findings motivate further study of whether models using clinical information alone could help flag people for further assessment when MRI access is limited.
-![Model Performance Metric Comparison Table](outputs/comparison_table.png)
-![Held-out balanced accuracy with 95% bootstrap intervals](outputs/figures/test_balanced_accuracy_intervals.png)
+![Model Performance Metric Comparison Table](comparison_table.png)
+![Held-out balanced accuracy with 95% bootstrap intervals](test_balanced_accuracy_intervals_real_plus_synthetic.png)
 
 The figure shows held-out balanced accuracy with 95% bootstrap confidence intervals for each model trained on real and synthetic data.
 
@@ -28,13 +28,6 @@ Two predictor sets are compared:
 Logistic regression, radial-basis-function SVM, decision tree, random forest, and XGBoost were compared under two training conditions: real data only and real data augmented with synthetic examples. Model settings were selected using repeated stratified cross-validation within the training set. For augmented models, synthetic examples were generated separately within each training fold, and performance was assessed on real validation participants.
 
 Final models were then fitted using the full training partition under their respective training conditions. All 20 models were evaluated on the same 30 real held-out participants. Balanced accuracy served as the primary metric; ROC AUC, sensitivity, specificity, precision, and F1 score were also reported.
-
-[Finding] What happened to held-out balanced accuracy?
-Use one comparison between matching models and explain what you saw.
-
-[Takeaway] How much confidence should a reader place in that result?
-
-[Write a one-line caption explaining what the dots and intervals show.]
 
 ## Limitations
 
